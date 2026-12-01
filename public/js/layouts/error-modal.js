@@ -1,12 +1,41 @@
 
-document.addEventListener("DOMContentLoaded", () => {
-    const toast = document.getElementById("authErrorToast");
+(() => {
+    const modal = document.getElementById('errorModal');
 
-    if (!toast) return;
+    if (!modal) return;
 
-    const closeButton = toast.querySelector(".auth-error-close");
+    const closeButtons = modal.querySelectorAll('[data-close-errors]');
+    const dialog = modal.querySelector('.error-modal');
 
-    closeButton.addEventListener("click", () => {
-        toast.remove();
+    // Lock background scrolling
+    document.body.style.overflow = 'hidden';
+
+    function closeModal() {
+        modal.remove();
+
+        // Restore background scrolling
+        document.body.style.overflow = '';
+
+        document.removeEventListener('keydown', handleKeydown);
+    }
+
+    function handleKeydown(event) {
+        if (event.key === 'Escape') {
+            closeModal();
+        }
+    }
+
+    closeButtons.forEach(button => {
+        button.addEventListener('click', closeModal);
     });
-});
+
+    modal.addEventListener('click', event => {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener('keydown', handleKeydown);
+
+    dialog.focus();
+})();

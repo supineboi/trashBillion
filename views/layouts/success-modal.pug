@@ -1,0 +1,47 @@
+
+-
+    const successMessages = success
+        ? Object.values(success).filter(
+            message => typeof message === 'string' && message.trim().length
+        )
+        : []
+
+if successMessages.length
+    #successModal.success-modal-overlay
+        .success-modal(
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="successModalTitle"
+            aria-describedby="successModalDescription"
+            tabindex="-1"
+        )
+            .success-modal-header
+                .success-modal-icon ✓
+
+                button.success-modal-close(
+                    type="button"
+                    aria-label="Close success messages"
+                    data-close-success
+                ) ×
+
+            .success-modal-content
+                span.success-modal-eyebrow SUCCESSFULLY COMPLETED
+
+                h2#successModalTitle Looking good!
+
+                p#successModalDescription
+                    | Your request was completed successfully.
+
+                ul.success-modal-list
+                    each message in successMessages
+                        li.success-modal-item
+                            span.success-item-icon ✓
+                            span.success-item-message= message
+
+            .success-modal-footer
+                span #{successMessages.length} #{successMessages.length === 1 ? 'UPDATE' : 'UPDATES'} COMPLETED
+
+                button.success-modal-button(
+                    type="button"
+                    data-close-success
+                ) GOT IT

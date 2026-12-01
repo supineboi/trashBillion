@@ -1,9 +1,18 @@
-const {User, Order, OrderItem} = require("../models/sequelize")
-const { formatDate } = require("../utils/helpers")
+require("dotenv").config();
+const {User, Order, OrderItem, Trash, Category} = require("../models/sequelize")
+const { formatDate, matchHash, makeHash, formatNumber } = require("../utils/helpers")
+const { validateFields } = require("../utils/validators")
+const sendMail = require("../config/mail");
+const pug = require("pug");
+const path = require("path");
 
 exports.loginPage = (req,res) => {
+    const {success} = req.session;
+    delete req.session.success;
+
     res.render('user/login', {
-        path: "user/login"
+        path: "user/login",
+        success
     })
 }
 
@@ -22,7 +31,29 @@ exports.signup = async (req,res) => {
         confirmPassword
     } = req.body;
 
-    const [user, created] = await User.findOrCreate({
+    const errors = validateFields({
+        firstName,
+        lastName,
+        email,
+        password
+    })
+
+    if(errors && Object.values(errors).length){
+       return res.render('user/signup', {
+            path: "user/signup",
+            errors
+        })
+    }
+
+    if(password !== confirmPassword){
+        return res.render('user/signup', {
+            path: "user/signup",
+            errors: {passMatch: 'Password not match'}
+        })
+    }
+    const hashedPassword = await makeHash(password);
+    
+    const [_, created] = await User.findOrCreate({
         where: {
             email: email
         },
@@ -30,39 +61,86 @@ exports.signup = async (req,res) => {
             firstName,
             lastName,
             email,
-            password
+            password: hashedPassword
         }
     })
 
-    if(created){
-        console.log("User already exists :: ",user)
-    } else {
-        console.log("User created successfully :: ", user)
+    if(!created){
+        return res.render('user/signup', {
+            path: "user/signup",
+            errors: {isExist: 'User with this email already exists'}
+        });
     }
+    req.session.success = {created: 'Congratulaions You Joined the Empire Officially'}
     res.redirect("/user/login");
 }
 
 exports.login =  async (req, res) => {
     const {email, password} = req.body;
+
+    const errors = validateFields({
+        email,
+        password
+    })
+
+    if(errors && Object.values(errors).length){
+        return res.render('user/login', {
+            path: "user/login",
+            errors
+        })
+    }
+
     const user = await User.findOne({
         where: {
             email
         }
     });
 
-    if(user && user instanceof User){
-        if(user.password === password){
-            return res.redirect('/?isLoggedIn=true')
-        }
+    if(!user){
         return res.render('user/login', {
-            path: "/user/login",
-            error: "Invalid Password"
+            path: "user/login",
+            errors: {
+                exist: 'User with this email not exist'
+            }
         })
     }
-    return res.render('user/login', {
-        path: "/user/login",
-        error: "Invalid Credentials"
+
+    const isPassMatch =  matchHash(password, user.password);
+
+    if(!isPassMatch){
+        return res.render('user/login', {
+            path: "user/login",
+            errors: {
+                passNotMatch: 'Wrong Password'
+            }
+        });
+    }
+    const html = pug.renderFile(
+        path.join(__dirname, '..', 'views', 'emails', 'login.pug'), 
+        {
+            firstName: user.firstName,
+            email: user.email,
+            loginTime: formatDate(new Date())
+        }
+    )
+
+    sendMail({
+        from: process.env.MAIL_USERNAME,
+        to: "khanmohdrahil44@gmail.com",
+        subject: 'Login Notification',
+        html
     })
+
+    req.session.success = {
+        loggedIn: 'Welcome You have successfully loggedIn'
+    }
+    req.session.isAuthenticated = true;
+    return res.redirect('/')
+}
+
+exports.logout = (req, res) => {
+    req.session.destroy();
+    res.redirect('/user/login');
 }
 
 exports.orderPage = async (req,res) => {
@@ -120,4 +198,33 @@ exports.getProfile = (req, res) => {
     };
 
     res.render('user/profile', {user});
+}
+
+exports.getTrash = async (req, res) => {
+    const {id} = req.user;
+    const userTrash = await Trash.findAll({
+        sellerId: id,
+        include: {
+            model: Category,
+            as: 'category'
+        }
+    })
+    let totalValuation = 0;
+    const trash = userTrash.map( t => {
+        totalValuation += Number(t.valuation);
+        return {
+            ...t.toJSON(),
+            category: t.category?.name,
+            icon: t.category?.icon,
+            valuation: formatNumber(t.valuation, true),
+        }
+    })
+
+    const totalActiveTrash = userTrash.filter( t => t.status === 'active')
+    res.render('user/my-trash', {
+        trash, 
+        totalValuation: formatNumber(totalValuation, true),
+        totalTrash: trash.length,
+        totalActiveTrash: totalActiveTrash.length
+    });
 }

@@ -1,8 +1,46 @@
 
-if error
-    .auth-error-toast#authErrorToast(role="alert" aria-live="assertive")
-        span.auth-error-message= error
-        button.auth-error-close(
-            type="button"
-            aria-label="Close error message"
-        ) &times;
+-
+    const errorMessages = errors
+        ? Object.values(errors).filter(
+            message => typeof message === 'string' && message.trim().length
+        )
+        : []
+
+if errorMessages.length
+    #errorModal.error-modal-overlay
+        .error-modal(
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="errorModalTitle"
+            aria-describedby="errorModalDescription"
+            tabindex="-1"
+        )
+            .error-modal-header
+                .error-modal-icon !
+                button.error-modal-close(
+                    type="button"
+                    aria-label="Close error messages"
+                    data-close-errors
+                ) ×
+
+            .error-modal-content
+                span.error-modal-eyebrow ATTENTION REQUIRED
+
+                h2#errorModalTitle Something needs your attention.
+
+                p#errorModalDescription
+                    | We couldn't complete your request. Please review the following:
+
+                ul.error-modal-list
+                    each message in errorMessages
+                        li.error-modal-item
+                            span.error-item-icon !
+                            span.error-item-message= message
+
+            .error-modal-footer
+                span #{errorMessages.length} #{errorMessages.length === 1 ? 'ISSUE' : 'ISSUES'} FOUND
+
+                button.error-modal-button(
+                    type="button"
+                    data-close-errors
+                ) GOT IT

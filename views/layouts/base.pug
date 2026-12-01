@@ -8,8 +8,16 @@ html(lang="en")
         link(href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet")
         link(rel="stylesheet" href="/css/layouts/base.css")
         link(rel="stylesheet" href="/css/layouts/navbar.css")
+        link(rel="stylesheet" href="/css/layouts/error-modal.css")
+        link(rel="stylesheet" href="/css/layouts/success-modal.css")
         block stylesheet
 
     body
         include navbar.pug
         block content
+
+        include ../layouts/error-modal
+        include ../layouts/success-modal
+
+        script(src="/js/layouts/error-modal.js" defer)
+        script(src="/js/layouts/success-modal.js" defer)

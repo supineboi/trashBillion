@@ -1,20 +1,34 @@
 
-mixin btn(href, text)
-    a.btn(href=href) #{text} ↗
+mixin navButton(href, text, secondary = false)
+    a.nav-button(class=secondary ? "secondary" : "" href=href)
+        | #{text}
+        span ↗
 
 nav
     a.logo(href="/")
         | TRASH
         span BILLION.
 
-    .nav-tag THE WORLD'S MOST QUESTIONABLE MARKET
+    if !isAuthenticated
+        .nav-tag THE WORLD'S MOST QUESTIONABLE MARKET
 
-    .nav-links
-        a.nav-link(href="/trash") MARKET
-        a.nav-link(href="/user/my-trash") MY TRASH
-        a.nav-link(href="/portfolio") PORTFOLIO
-        a.nav-link(href="/user/orders") ORDERS
-        a.nav-link(href="/user/profile") PROFILE
+    if isAuthenticated
+        .nav-links
+            a.nav-link(href="/user/my-trash") MY TRASH
+            a.nav-link(href="/portfolio") PORTFOLIO
+            a.nav-link(href="/user/orders") ORDERS
+            a.nav-link(href="/user/profile") PROFILE
 
-    .btn-group
-        +btn("/trash/sell", "BECOME A CEO")
+        .nav-actions
+            +navButton("/trash", "EXPLORE MARKET", true)
+            +navButton("/trash/sell", "SELL YOUR TRASH")
+
+            form.nav-logout-form(action="/user/logout" method="POST")
+                button.nav-logout-button(type="submit")
+                    | LOGOUT
+                    span ↗
+
+    else
+        .nav-actions
+            +navButton("/trash", "EXPLORE MARKET", true)
+            +navButton("/user/login", "JOIN THE EMPIRE")

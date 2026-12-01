@@ -256,16 +256,15 @@
   color: #ef8177;
 }
 
-.my-trash-footer {
+.my-trash-add-btn {
   display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  margin-top: 20px;
+  justify-content: end;
+  margin: 20px 5px;
   color: #77796f;
   font-size: 11px;
 }
 
-.my-trash-footer a {
+.my-trash-add-btn a {
   color: #c6ff4d;
   text-decoration: none;
 }
