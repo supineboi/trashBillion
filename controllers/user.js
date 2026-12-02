@@ -7,18 +7,23 @@ const pug = require("pug");
 const path = require("path");
 
 exports.loginPage = (req,res) => {
+    console.log("Page Login serving :: ", req.session)
     const {success} = req.session;
     delete req.session.success;
 
     res.render('user/login', {
         path: "user/login",
-        success
+        success,
+        errors: {},
+        oldData: {}
     })
 }
 
 exports.signupPage = (req,res) => {
     res.render('user/signup', {
-        path: "user/signup"
+        path: "user/signup",
+        oldData: {},
+        errors: {}
     })
 }
 
@@ -38,17 +43,21 @@ exports.signup = async (req,res) => {
         password
     })
 
-    if(errors && Object.values(errors).length){
-       return res.render('user/signup', {
-            path: "user/signup",
-            errors
-        })
+    if(password !== confirmPassword){
+        errors.confirmPassword = 'Password not match';
     }
 
-    if(password !== confirmPassword){
+    if(Object.values(errors).length){
         return res.render('user/signup', {
             path: "user/signup",
-            errors: {passMatch: 'Password not match'}
+            errors,
+            oldData: {
+                firstName,
+                lastName,
+                email,
+                password,
+                confirmPassword
+            }
         })
     }
     const hashedPassword = await makeHash(password);
@@ -68,7 +77,14 @@ exports.signup = async (req,res) => {
     if(!created){
         return res.render('user/signup', {
             path: "user/signup",
-            errors: {isExist: 'User with this email already exists'}
+            errors: {email: 'User with this email already exists'},
+            oldData: {
+                firstName,
+                lastName,
+                email,
+                password,
+                confirmPassword
+            }
         });
     }
     req.session.success = {created: 'Congratulaions You Joined the Empire Officially'}
@@ -83,10 +99,15 @@ exports.login =  async (req, res) => {
         password
     })
 
+    console.log("Into login post page ::")
     if(errors && Object.values(errors).length){
         return res.render('user/login', {
             path: "user/login",
-            errors
+            errors,
+            oldData: {
+                email,
+                password
+            }
         })
     }
 
@@ -100,7 +121,11 @@ exports.login =  async (req, res) => {
         return res.render('user/login', {
             path: "user/login",
             errors: {
-                exist: 'User with this email not exist'
+                email: 'User with this email not exist'
+            },
+            oldData: {
+                email,
+                password
             }
         })
     }

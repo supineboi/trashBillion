@@ -23,55 +23,106 @@ block content
             .form-group
               label(for="firstName") First name
               input#firstName(
+                class= errors && errors.firstName ? 'error' : ''
                 type="text"
                 name="firstName"
                 placeholder="John"
                 autocomplete="given-name"
                 required
+                value=oldData.firstName || ''
               )
 
             .form-group
               label(for="lastName") Last name
               input#lastName(
+                class= errors && errors.lastName ? 'error' : ''
                 type="text"
                 name="lastName"
                 placeholder="Doe"
                 autocomplete="family-name"
                 required
+                value=oldData.lastName || ''
               )
 
           .form-group
             label(for="email") Email address
             input#email(
+              class= errors && errors.email ? 'error' : ''
               type="email"
               name="email"
               placeholder="you@example.com"
               autocomplete="email"
               required
+              value=oldData.email || ''
             )
 
           .form-group
             label(for="password") Password
-            input#password(
-              type="password"
-              name="password"
-              placeholder="Create a password"
-              autocomplete="new-password"
-              minlength="8"
-              required
-            )
+            .password-wrapper
+              input#password(
+                class= errors && errors.password ? 'error' : ''
+                type="password"
+                name="password"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              )
+              button.password-toggle(
+                type="button"
+                data-password-toggle="password"
+                aria-label="Show password"
+                aria-pressed="false"
+              )
+                  svg(
+                      class="eye-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                  )
+                      path(d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z")
+                      circle(cx="12" cy="12" r="3")
 
           .form-group
             label(for="confirmPassword") Confirm password
-            input#confirmPassword(
-              type="password"
-              name="confirmPassword"
-              placeholder="Enter your password again"
-              autocomplete="new-password"
-              minlength="8"
-              required
-            )
-
+            .password-wrapper
+              input#confirmPassword(
+                class= errors && errors.confirmPassword ? 'error' : ''
+                type="password"
+                name="confirmPassword"
+                placeholder="Enter your password again"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              )
+              button.password-toggle(
+                type="button"
+                data-password-toggle="confirmPassword"
+                aria-label="Show password"
+                aria-pressed="false"
+              )
+                  svg(
+                      class="eye-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                  )
+                      path(d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z")
+                      circle(cx="12" cy="12" r="3")
+          
+          input(type="hidden" name="_csrf" value=csrfToken)
           button.auth-submit(type="submit") CREATE MY EMPIRE
 
         .auth-divider
@@ -83,4 +134,6 @@ block content
 
       .auth-footer
         p No experience required. No actual wealth guaranteed.
+
+  script(src="/js/layouts/auth.js" defer)
 

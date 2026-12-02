@@ -97,11 +97,15 @@
   border: 1px solid #383a31;
   border-radius: 7px;
   outline: none;
-  background: #10110e;
+  background: #10110e !important;
   color: #f4f4ed;
   font: inherit;
   font-size: 13px;
   transition: border-color 0.2s ease;
+}
+
+.auth-form input.error {
+  border-color: #ff4d4d;
 }
 
 .form-group input::placeholder {
@@ -176,6 +180,51 @@
   color: #77796f;
   font-size: 11px;
   text-align: center;
+}
+
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 48px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: var(--green);
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #111 inset !important;
+    -webkit-text-fill-color: #fff !important;
+    caret-color: #fff;
 }
 
 @media (max-width: 480px) {

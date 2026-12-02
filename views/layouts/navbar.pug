@@ -24,6 +24,7 @@ nav
             +navButton("/trash/sell", "SELL YOUR TRASH")
 
             form.nav-logout-form(action="/user/logout" method="POST")
+                input(type="hidden" name="_csrf" value=csrfToken)
                 button.nav-logout-button(type="submit")
                     | LOGOUT
                     span ↗
