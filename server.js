@@ -20,8 +20,9 @@ const setUser = require('./middleware/setUser');
 
 // Import routes
 const indexRouter = require('./routes/index');
+const authRoutes = require('./routes/auth');
+const userRoutes = require('./routes/user');
 const trashRoutes = require('./routes/trash');
-const userRoutes = require('./routes/user')
 const portfolioRoutes = require('./routes/portfolio')
 
 const { notFoundPage } = require('./controllers/error');
@@ -59,6 +60,7 @@ app.use(setLocals);
 
 // ALL ROUTES
 app.use('/trash', trashRoutes);
+app.use('/auth', authRoutes);
 app.use('/user', userRoutes)
 app.use('/portfolio', portfolioRoutes)
 app.use('/', indexRouter);

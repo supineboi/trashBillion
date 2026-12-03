@@ -16,7 +16,7 @@ block content
           h1 Your empire awaits.
           p Sign in to manage your questionable investments.
 
-        form.auth-form(action="/user/login" method="POST")
+        form.auth-form(action="/auth/login" method="POST")
           .form-group
             label(for="email") Email address
             input#email(
@@ -28,12 +28,12 @@ block content
               required
               value = oldData.email || ''
             )
+            .form-group
+                .label-row
+                    label(for="password") Password
+                    a.forgot-password(href="/auth/forgot-password") Forgot password?
 
-          .form-group
-              .label-row
-                  label(for="password") Password
-
-              .password-wrapper
+                .password-wrapper
                   input#password(
                       class= errors && errors.password ? "error" : ""
                       type="password"
@@ -72,7 +72,7 @@ block content
 
         p.auth-switch
           | Don't have an account?
-          a(href="/user/signup") Create one
+          a(href="/auth/signup") Create one
 
       .auth-footer
         p No real wealth is created here. Probably.

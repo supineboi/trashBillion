@@ -101,10 +101,10 @@ Open [http://localhost:3000](http://localhost:3000) in a browser.
 | `GET` | `/trash/sell` | Create a listing form |
 | `POST` | `/trash/sell` | Submit a listing |
 | `GET` | `/trash/:id` | View listing details |
-| `GET` | `/user/signup` | Sign-up page |
-| `POST` | `/user/signup` | Create a user |
-| `GET` | `/user/login` | Login page |
-| `POST` | `/user/login` | Authenticate a user |
+| `GET` | `/auth/signup` | Sign-up page |
+| `POST` | `/auth/signup` | Create a user |
+| `GET` | `/auth/login` | Login page |
+| `POST` | `/auth/login` | Authenticate a user |
 
 ## Database Schema
 

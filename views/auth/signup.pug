@@ -18,7 +18,7 @@ block content
             | Create an account. 
             | Your questionable financial journey starts here.
 
-        form.auth-form(action="/user/signup" method="POST")
+        form.auth-form(action="/auth/signup" method="POST")
           .form-row
             .form-group
               label(for="firstName") First name
@@ -130,7 +130,7 @@ block content
 
         p.auth-switch
           | Already have an account?
-          a(href="/user/login") Sign in
+          a(href="/auth/login") Sign in
 
       .auth-footer
         p No experience required. No actual wealth guaranteed.

@@ -6,6 +6,6 @@ module.exports = async (req,res,next) => {
     req.user = {
       ...user.toJSON()
     }
-  }
+  } 
   next();
 }

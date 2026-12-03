@@ -29,7 +29,7 @@ exports.getTrash = async (req,res, next) => {
 exports.trashPage = async (req,res) => {
     // res.sendFile(path.join(__dirname, '..', 'views', 'sell.html'));
     const categories = await Category.findAll();
-    res.render('trash/sell', {path: '/trash/sell', categories});
+    res.render('trash/sell', {categories});
 }
 
 exports.createTrash = async (req, res) => {

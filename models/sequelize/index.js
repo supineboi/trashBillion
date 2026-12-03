@@ -27,17 +27,7 @@ const associate = (Parent, Child, foreignKey, parentAlias, childAlias) => {
 
 // Define associations
 
-User.hasMany(Trash, {
-    foreignKey:"sellerId",
-    as: "createdTrash",
-  });
-
-  Trash.belongsTo(User, {
-    foreignKey: "sellerId",
-    as: "seller",
-  });
-
-// associate(User, Trash, "sellerId", "createdTrash", "seller");
+associate(User, Trash, "sellerId", "createdTrash", "seller");
 
 associate(Category, Trash, "categoryId", "trashListings", "category");
 

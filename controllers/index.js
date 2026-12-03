@@ -3,7 +3,6 @@ exports.getHomePage = (req, res) => {
     delete req.session.success;
     
     res.render('index', {
-        path: '/',
         success
     });
 };
