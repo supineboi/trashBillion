@@ -1,5 +1,6 @@
 require('dotenv').config();
 const bcrypt = require('bcrypt');
+const crypto = require('crypto');
 
 const CURRENCY = process.env.CURRENCY || 'INR';
 
@@ -44,11 +45,24 @@ const formatDate = (date) => date.toLocaleDateString("en-IN", {
 const makeHash = (val) => bcrypt.hash(val, 12);
 const matchHash = (val, hashVal) => bcrypt.compare(val, hashVal);
 
+const generateToken = () => {
+    return crypto.randomBytes(32).toString('hex');
+};
+
+const hashToken = (token) => {
+    return crypto
+        .createHash('sha256')
+        .update(token)
+        .digest('hex');
+};
+
 module.exports = {
     icons,
     formatNumber,
     generateId,
     formatDate,
     makeHash,
-    matchHash
+    matchHash,
+    generateToken,
+    hashToken
 };

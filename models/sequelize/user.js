@@ -38,6 +38,16 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.STRING,
         allowNull: false,
       },
+
+      resetPasswordToken: {
+          type: DataTypes.STRING(64),
+          allowNull: true
+      },
+
+      resetPasswordExpires: {
+          type: DataTypes.DATE,
+          allowNull: true
+      }
     },
     {
       tableName: "Users",
