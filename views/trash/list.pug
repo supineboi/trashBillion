@@ -77,9 +77,9 @@ block content
                     article.listing-card
                         .card-top
                             .category-icon
-                                if item.imageUrl
+                                if item.imageName
                                     img(
-                                        src=item.imageUrl
+                                        src=`/uploads/trash/${item.imageName}`
                                         alt=item.title
                                         loading="lazy"
                                     )

@@ -19,7 +19,7 @@ block content
 
       .sell-layout
         .sell-main
-          form.sell-form(action="/trash/sell" method="POST")
+          form.sell-form(action="/trash/sell" method="POST" enctype="multipart/form-data")
 
             .sell-section
               .section-heading
@@ -55,14 +55,12 @@ block content
                 )
 
               .sell-field
-                label(for="imageUrl") Asset image URL
-                input#imageUrl(
-                    type="url"
-                    name="imageUrl"
-                    placeholder="https://example.com/your-trash-image.jpg"
-                    maxlength="2048"
+                label(for="imageUrl") Asset image
+                input#imageFile(
+                    type="file"
+                    name="assetImage"
+                    accept="image/*"
                 )
-                span.field-hint Paste a direct link to your asset image.
 
             .sell-section
               .section-heading
@@ -134,6 +132,7 @@ block content
                 | By publishing, you confirm this is a fictional marketplace listing.
                 | No actual sale, payment or delivery will take place.
 
+              input(type="hidden" name="_csrf" value=csrfToken)
               button.sell-submit(type="submit") PUBLISH MY ASSET ↗
 
         aside.sell-sidebar

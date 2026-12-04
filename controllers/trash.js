@@ -42,9 +42,11 @@ exports.createTrash = async (req, res) => {
         unit,
         valuation,
         location,
-        discoveryContext,
-        imageUrl
+        discoveryContext
     } = req.body;
+
+    const {filename} = req.file || {};
+
     let sellerId = req.body.sellerId;
 
     if(!sellerId){
@@ -60,7 +62,7 @@ exports.createTrash = async (req, res) => {
         valuation,
         location,
         discoveryContext,
-        imageUrl,
+        imageName: filename,
         categoryId,
         sellerId
     });

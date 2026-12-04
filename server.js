@@ -4,6 +4,7 @@ const app = express();
 const path = require('path');
 const session = require('express-session') ;
 const { csrfSync } = require("csrf-sync");
+const multer = require('multer');
 
 // Dabtabase connection
 const sequelize = require('./config/sequelize');
@@ -40,6 +41,18 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(multer({
+  storage: multer.diskStorage({
+    destination: function (req, file, cb) {
+      cb(null, path.join(__dirname, 'public', 'uploads', 'trash'));
+    },
+    filename: function (req, file, cb) {
+      const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+      const extension = path.extname(file.originalname);
+      cb(null, uniqueSuffix + extension);
+    }
+  })
+}).single('assetImage'));
 app.use(session({
   secret: SECRET_KEY,
   resave: false,
