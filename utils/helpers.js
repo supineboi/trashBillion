@@ -21,6 +21,13 @@ const icons = [
     "🧽"
 ];
 
+const units = {
+    kg: "Kilograms (kg)",
+    pieces: "Pieces",
+    litres: "Litres",
+    boxes: "Boxes"
+}
+
 const formatNumber = (val, isCurrency = false) => {
     const options = {
         minimumFractionDigits: 0,
@@ -57,6 +64,7 @@ const hashToken = (token) => {
 
 module.exports = {
     icons,
+    units,
     formatNumber,
     generateId,
     formatDate,

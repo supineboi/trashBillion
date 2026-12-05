@@ -1,4 +1,4 @@
-const { generateId, formatNumber } = require('../utils/helpers');
+const { generateId, formatNumber, units } = require('../utils/helpers');
 const {Trash, Category} = require('../models/sequelize');
 const TRASH_IMAGE_DIR = process.env.TRASH_IMAGE_DIR;
 
@@ -39,7 +39,11 @@ exports.getTrash = async (req,res, next) => {
 exports.trashPage = async (req,res) => {
     // res.sendFile(path.join(__dirname, '..', 'views', 'sell.html'));
     const categories = await Category.findAll();
-    res.render('trash/sell', {categories});
+    res.render('trash/sell', {
+        units,
+        categories,
+        oldData: {}
+    });
 }
 
 exports.createTrash = async (req, res) => {
@@ -54,8 +58,28 @@ exports.createTrash = async (req, res) => {
         location,
         discoveryContext
     } = req.body;
-
     const {filename} = req.file || {};
+
+    if(!filename){
+        const categories = await Category.findAll();
+        return res.render('trash/sell', {
+            units,
+            categories,
+            errors: {
+                assetImage: 'Only JPEG, PNG and WebP images are allowed!'
+            },
+            oldData: {
+                title,
+                categoryId,
+                description,
+                quantity,
+                unit,
+                valuation,
+                location,
+                discoveryContext
+            }
+        })
+    }
 
     let sellerId = req.body.sellerId;
 

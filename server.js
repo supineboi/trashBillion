@@ -50,8 +50,21 @@ app.use(multer({
       const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
       const extension = path.extname(file.originalname);
       cb(null, uniqueSuffix + extension);
+    },
+  }),
+  fileFilter: (req, file, cb) => {
+    const allowedTypes = [
+        'image/jpeg',
+        'image/png',
+        'image/webp'
+    ];
+
+    if (allowedTypes.includes(file.mimetype)) {
+        cb(null, true);
+    } else {
+        cb(null, false);
     }
-  })
+  }
 }).single('assetImage'));
 app.use(session({
   secret: SECRET_KEY,
@@ -78,6 +91,10 @@ app.use('/user', userRoutes)
 app.use('/portfolio', portfolioRoutes)
 app.use('/', indexRouter);
 app.use(notFoundPage)
+
+app.use((err, req, res, next) => {
+  console.log("Error Handler Middleware :: ", err)
+})
 
 app.listen(3000, () => {
   console.log('Server is running on port 3000');

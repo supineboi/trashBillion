@@ -35,6 +35,7 @@ block content
                     name="title"
                     placeholder="e.g. Premium roadside plastic collection"
                     maxlength="150"
+                    value = oldData.title || ''
                     required
                   )
 
@@ -43,7 +44,10 @@ block content
                   select#categoryId(name="categoryId" required)
                       option(value="" selected disabled) Select a category
                       each category in categories
-                        option(value=category.id) #{category.icon} #{category.name}
+                        option(
+                          value=category.id
+                          selected=category.id == oldData.categoryId
+                        ) #{category.icon} #{category.name}
 
               .sell-field
                 label(for="description") Description
@@ -52,11 +56,12 @@ block content
                   rows="5"
                   placeholder="Describe your extraordinary collection..."
                   required
-                )
+                )= oldData.description || ''
 
               .sell-field
                 label(for="assetImage") Asset image
                 input#imageFile(
+                    class= errors && errors.assetImage ? "error" : ""
                     type="file"
                     name="assetImage"
                     accept="image/*"
@@ -79,16 +84,18 @@ block content
                     step="0.01"
                     placeholder="e.g. 25"
                     required
+                    value = oldData.quantity || '' 
                   )
 
                 .sell-field
                   label(for="unit") Unit
                   select#unit(name="unit" required)
                     option(value="" selected disabled) Select unit
-                    option(value="kg") Kilograms (kg)
-                    option(value="pieces") Pieces
-                    option(value="litres") Litres
-                    option(value="boxes") Boxes
+                    each value, key in units  
+                      option(
+                        value=key
+                        selected = key === oldData.unit
+                      ) #{value}
 
               .sell-field
                 label(for="valuation") valuation (₹)
@@ -99,6 +106,7 @@ block content
                   step="0.01"
                   placeholder="e.g. 999999"
                   required
+                  value = oldData.valuation || ''
                 )
                 span.field-hint Your imaginary market valuation. Not an actual selling price.
 
@@ -117,6 +125,7 @@ block content
                   placeholder="e.g. Bhopal, Madhya Pradesh"
                   maxlength="150"
                   required
+                  value = oldData.location || ''
                 )
 
               .sell-field
@@ -125,7 +134,7 @@ block content
                   name="discoveryContext"
                   rows="3"
                   placeholder="Where did this legendary asset come from?"
-                )
+                )= oldData.discoveryContext || ''
 
             .sell-submit-area
               p.sell-disclaimer
