@@ -42,7 +42,7 @@ const formatNumber = (val, isCurrency = false) => {
 };
 const generateId = () => Math.floor(100000 + Math.random() * 900000);
 
-const formatDate = (date) => date.toLocaleDateString("en-IN", {
+const formatDate = (date) => new Date(date).toLocaleDateString("en-IN", {
     day: "numeric",
     month: "long",
     year: "numeric"

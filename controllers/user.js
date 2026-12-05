@@ -68,7 +68,9 @@ exports.getProfile = (req, res) => {
 exports.getTrash = async (req, res) => {
     const {id} = req.user;
     const userTrash = await Trash.findAll({
-        sellerId: id,
+        where: {
+            sellerId: id
+        },
         include: {
             model: Category,
             as: 'category'

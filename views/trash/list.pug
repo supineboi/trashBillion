@@ -1,5 +1,6 @@
 
 extends ../layouts/base
+include ../layouts/pagination
 
 block title
     title TRASHBILLION — The Garbage Exchange
@@ -148,7 +149,12 @@ block content
 
                                 p.portfolio-hint
                                     | No money involved. Just questionable ambition.
-
+            +pagination({
+                offset: offset,
+                totalItems: totalItems,
+                limit: limit,
+                baseUrl: '/trash'
+            })
         else
             section.empty-state
                 .empty-icon 🗑️

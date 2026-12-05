@@ -1,0 +1,78 @@
+
+mixin pagination(options = {})
+    -
+        const {
+            offset,
+            totalItems,
+            limit,
+            baseUrl,
+            queryString = ''
+        } = options;
+
+        const currentOffset = Math.max(0, Number(offset) || 0);
+        const pageSize = Math.max(1, Number(limit));
+        const total = Math.max(0, Number(totalItems));
+
+        const currentPage = Math.floor(currentOffset / pageSize) + 1;
+        const totalPages = Math.ceil(total / pageSize);
+
+        const startPage = Math.max(1, currentPage - 2);
+        const endPage = Math.min(totalPages, currentPage + 2);
+
+        const query = queryString
+            ? queryString.replace(/^[?&]+|[&]+$/g, '') + '&'
+            : '';
+
+        const pageUrl = page =>
+            `${baseUrl}?${query}offset=${(page - 1) * pageSize}`;
+
+    if totalPages > 1
+        nav.pagination(aria-label="Pagination")
+            if currentPage > 1
+                a.pagination-arrow(
+                    href=pageUrl(currentPage - 1)
+                    aria-label="Previous page"
+                )
+                    | ←
+                    span Previous
+            else
+                span.pagination-arrow.disabled
+                    | ←
+                    span Previous
+
+            .pagination-pages
+                if startPage > 1
+                    a.pagination-number(href=pageUrl(1)) 1
+
+                    if startPage > 2
+                        span.pagination-ellipsis ...
+
+                each pageNumber in Array.from({ length: endPage - startPage + 1 },(_, index) => startPage + index)
+                    if pageNumber === currentPage
+                        span.pagination-number.active(
+                            aria-current="page"
+                        )= pageNumber
+                    else
+                        a.pagination-number(
+                            href=pageUrl(pageNumber)
+                        )= pageNumber
+
+                if endPage < totalPages
+                    if endPage < totalPages - 1
+                        span.pagination-ellipsis ...
+
+                    a.pagination-number(
+                        href=pageUrl(totalPages)
+                    )= totalPages
+
+            if currentPage < totalPages
+                a.pagination-arrow(
+                    href=pageUrl(currentPage + 1)
+                    aria-label="Next page"
+                )
+                    span Next
+                    | →
+            else
+                span.pagination-arrow.disabled
+                    span Next
+                    | →

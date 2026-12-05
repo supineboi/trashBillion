@@ -82,7 +82,7 @@ app.use(async (err, req, res, next) => {
               categories,
               oldData: req.body,
               errors: {
-                  assetImage: 'Image must be below 3 MB'
+                  assetImage: 'Image must be below 5 MB'
               }
           });
         }

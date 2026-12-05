@@ -30,7 +30,7 @@ const upload = multer({
   storage: fileStorage,
   fileFilter,
   limits: {
-    fileSize: 3 * 1024 * 1024 // 3mb
+    fileSize: 5 * 1024 * 1024 // 5 mb
   }
 });
 

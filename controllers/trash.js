@@ -6,9 +6,17 @@ exports.getList = async (req,res) => {
     // res.sendFile(path.join(__dirname, '..', 'views', 'sellList.html'));
     const {success} = req.session;
     delete req.session.success;
+    
+    const limit = Number(req.query.limit) || 6;
+    const offset = Number(req.query.offset) || 0;
 
-    const trashList = await Trash.findAll();
+    const {rows: trashList, count} = await Trash.findAndCountAll({
+        limit,
+        offset
+    });
+
     res.render('trash/list', { 
+        totalItems: count,
         items: trashList.map(trash => ({
             ...trash.toJSON(),
             imagePath: `${TRASH_IMAGE_DIR}/${trash.imagePath}`,
@@ -16,7 +24,9 @@ exports.getList = async (req,res) => {
             growth: formatNumber(trash.growth),
             valuation: formatNumber(trash.valuation, true),
         })),
-        success 
+        success,
+        offset,
+        limit
     });
 }
 
