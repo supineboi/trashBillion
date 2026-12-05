@@ -19,7 +19,6 @@ const sessionStore = new SequelizeStore({
 
 // Import Middleware
 const setLocals = require('./middleware/setLocals');
-const setUser = require('./middleware/setUser');
 
 // Import routes
 const indexRouter = require('./routes/index');
@@ -60,7 +59,6 @@ const {
 app.use(csrfSynchronisedProtection);
 
 // MIDDLEWARE 
-app.use(setUser);
 app.use(setLocals);
 
 // ALL ROUTES

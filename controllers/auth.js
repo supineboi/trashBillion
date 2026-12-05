@@ -143,6 +143,7 @@ exports.login =  async (req, res) => {
         loggedIn: 'Welcome You have successfully loggedIn'
     }
     req.session.isAuthenticated = true;
+    req.session.user = user;
     return res.redirect('/')
 }
 

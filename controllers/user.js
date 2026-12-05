@@ -12,10 +12,6 @@ exports.orderPage = async (req,res) => {
         }
     });
 
-    if(!userOrders || !userOrders instanceof Order){
-        console.log("Order with this Id is not found");
-    }
-
     const orders = userOrders.map( order => ({
         ...order.toJSON(),
         itemCount: order.items?.length
@@ -23,18 +19,23 @@ exports.orderPage = async (req,res) => {
     res.render('user/orders', {orders});
 }
 
-exports.orderDetails = async (req, res) => {
+exports.orderDetails = async (req, res, next) => {
     const {id} = req.params;
+    const {id: userId} = req.user;
+
     const userOrder = await Order.findOne({
-        where: {id},
+        where: {
+            id,
+            userId
+        },
         include: {
             model: OrderItem,
             as: 'items'
         }
     });
 
-    if(!userOrder || !userOrder instanceof Order){
-        console.log("Order with this Id is not found");
+    if(!userOrder){
+        next();
     }
 
     const order = {
