@@ -60,8 +60,9 @@ exports.createTrash = async (req, res) => {
     } = req.body;
     const {filename} = req.file || {};
 
+    const categories = await Category.findAll();
+
     if(!filename){
-        const categories = await Category.findAll();
         return res.render('trash/sell', {
             units,
             categories,

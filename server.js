@@ -5,6 +5,8 @@ const path = require('path');
 const session = require('express-session') ;
 const { csrfSync } = require("csrf-sync");
 const multer = require('multer');
+const { units } = require('./utils/helpers');
+const upload = require('./middleware/multer');
 
 // Dabtabase connection
 const sequelize = require('./config/sequelize');
@@ -27,7 +29,7 @@ const trashRoutes = require('./routes/trash');
 const portfolioRoutes = require('./routes/portfolio')
 
 const { notFoundPage } = require('./controllers/error');
-const {initializeModels} = require('./models/sequelize');
+const {initializeModels, Category} = require('./models/sequelize');
 
 const SECRET_KEY = process.env.SECRET_KEY;
 
@@ -41,37 +43,14 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(multer({
-  storage: multer.diskStorage({
-    destination: function (req, file, cb) {
-      cb(null, path.join(__dirname, 'public', 'uploads', 'trash'));
-    },
-    filename: function (req, file, cb) {
-      const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-      const extension = path.extname(file.originalname);
-      cb(null, uniqueSuffix + extension);
-    },
-  }),
-  fileFilter: (req, file, cb) => {
-    const allowedTypes = [
-        'image/jpeg',
-        'image/png',
-        'image/webp'
-    ];
-
-    if (allowedTypes.includes(file.mimetype)) {
-        cb(null, true);
-    } else {
-        cb(null, false);
-    }
-  }
-}).single('assetImage'));
 app.use(session({
   secret: SECRET_KEY,
   resave: false,
   saveUninitialized: false,
   store: sessionStore
 }))
+
+app.use(upload.single('assetImage'));
 
 const {
   csrfSynchronisedProtection,
@@ -91,6 +70,28 @@ app.use('/user', userRoutes)
 app.use('/portfolio', portfolioRoutes)
 app.use('/', indexRouter);
 app.use(notFoundPage)
+
+app.use(async (err, req, res, next) => {
+    if (err instanceof multer.MulterError) {
+        if (
+            err.code === 'LIMIT_FILE_SIZE' &&
+            req.path === '/trash/sell'
+        ) {
+          const categories = await Category.findAll();
+
+          return res.render('trash/sell', {
+              units,
+              categories,
+              oldData: req.body,
+              errors: {
+                  assetImage: 'Image must be below 3 MB'
+              }
+          });
+        }
+    }
+
+    next(err);
+});
 
 app.use((err, req, res, next) => {
   console.log("Error Handler Middleware :: ", err)
