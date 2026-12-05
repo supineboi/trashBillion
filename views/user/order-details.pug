@@ -46,9 +46,9 @@ block content
                     each item in order.items
                         .order-item
                             .order-image
-                                if item.imageUrl
+                                if item.imagePath
                                     img(
-                                        src=item.imageUrl
+                                        src=item.imagePath
                                         alt=item.title
                                         loading="lazy"
                                     )

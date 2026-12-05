@@ -77,7 +77,16 @@ block content
               tr
                 td
                   .table-asset
-                    span.table-asset-icon= item.icon
+                    if item.imagePath
+                        img.table-asset-icon(
+                            src=item.imagePath
+                            alt=item.title
+                            loading="lazy"
+                        )
+                    else if item.icon
+                        span.table-asset-icon= item.icon
+                    else
+                        span.table-asset-icon 🗑️
                     div
                       strong= item.title
                       small= `TB-${String(item.id).padStart(3, '0')}`

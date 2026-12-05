@@ -1,5 +1,6 @@
 const { generateId, formatNumber } = require('../utils/helpers');
 const {Trash, Category} = require('../models/sequelize');
+const TRASH_IMAGE_DIR = process.env.TRASH_IMAGE_DIR;
 
 exports.getList = async (req,res) => {
     // res.sendFile(path.join(__dirname, '..', 'views', 'sellList.html'));
@@ -10,6 +11,7 @@ exports.getList = async (req,res) => {
     res.render('trash/list', { 
         items: trashList.map(trash => ({
             ...trash.toJSON(),
+            imagePath: `${TRASH_IMAGE_DIR}/${trash.imagePath}`,
             quantity: formatNumber(trash.quantity),
             growth: formatNumber(trash.growth),
             valuation: formatNumber(trash.valuation, true),
@@ -24,7 +26,10 @@ exports.getTrash = async (req,res, next) => {
 
     if(trash && Object.keys(trash).length){
         return res.render('trash/details', {
-            item: trash
+            item: {
+                ...trash.toJSON(),
+                imagePath: `${TRASH_IMAGE_DIR}/${trash.imagePath}`
+            }
         })
     }
     return next();
@@ -67,7 +72,7 @@ exports.createTrash = async (req, res) => {
         valuation,
         location,
         discoveryContext,
-        imageName: filename,
+        imagePath: filename,
         categoryId,
         sellerId
     });

@@ -18,7 +18,7 @@ module.exports = (sequelize, DataTypes) => {
         allowNull: false,
       },
 
-      imageName: {
+      imagePath: {
         type: DataTypes.STRING(2048),
         allowNull: false
       },

@@ -1,5 +1,6 @@
 const {Order, OrderItem, Trash, Category} = require("../models/sequelize")
 const { formatDate, formatNumber } = require("../utils/helpers")
+const TRASH_IMAGE_DIR = process.env.TRASH_IMAGE_DIR;
 
 exports.orderPage = async (req,res) => {
     const {id} = req.user;
@@ -41,7 +42,10 @@ exports.orderDetails = async (req, res) => {
         date: formatDate(userOrder.createdAt),
         status: userOrder.status,
         totalAmount: userOrder.totalAmount,
-        items: userOrder.items
+        items: userOrder.items.map( item => ({
+            ...item.toJSON(),
+            imagePath: `${TRASH_IMAGE_DIR}/${item.imagePath}`
+        }))
     }
     res.render('user/order-details', {order})
 }
@@ -75,6 +79,7 @@ exports.getTrash = async (req, res) => {
             category: t.category?.name,
             icon: t.category?.icon,
             valuation: formatNumber(t.valuation, true),
+            imagePath: `${TRASH_IMAGE_DIR}/${t.imagePath}`
         }
     })
 

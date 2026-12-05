@@ -48,9 +48,9 @@ block content
                         each item in order.items
                             article.success-item
                                 .success-item-image
-                                    if item.imageUrl
+                                    if item.imagePath
                                         img(
-                                            src=item.imageUrl
+                                            src=item.imagePath
                                             alt=item.title
                                             loading="lazy"
                                         )

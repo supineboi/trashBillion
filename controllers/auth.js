@@ -1,4 +1,3 @@
-require("dotenv").config();
 const { User } = require('../models/sequelize');
 const { formatDate, matchHash, makeHash, generateToken, hashToken } = require('../utils/helpers');
 const { validateFields } = require('../utils/validators');

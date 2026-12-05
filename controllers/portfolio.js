@@ -1,5 +1,6 @@
 const { Trash, Portfolio, Category, Order, OrderItem } = require("../models/sequelize");
 const { generateId } = require("../utils/helpers");
+const TRASH_IMAGE_DIR = process.env.TRASH_IMAGE_DIR;
 
 exports.getPortfolio = async (req, res) => {
     const {id} = req.user;
@@ -25,7 +26,7 @@ exports.getPortfolio = async (req, res) => {
         quantity: Number(quantity),
         unit: trash.unit,
         icon: trash.category.icon,
-        imageUrl: trash.imageUrl,
+        imagePath: `${TRASH_IMAGE_DIR}/${trash.imagePath}`,
         price: Number(trash.valuation) * Number(quantity),
         growth: 0
     }))
@@ -53,7 +54,7 @@ exports.getCheckout =  async (req, res) => {
     const formattedPorts = userPortfolios.map(({trashId, quantity, trash}) => ({
         id: trashId,
         title: trash.title,
-        imageUrl: trash.imageUrl,
+        imagePath: `${TRASH_IMAGE_DIR}/${trash.imagePath}`,
         icon: trash.category.icon,
         quantity: Number(quantity),
         unit: trash.unit,
@@ -88,7 +89,10 @@ exports.successPage = async (req, res) => {
         }),
         status: userOrder.status,
         totalAmount: userOrder.totalAmount,
-        items: userOrder.items
+        items: userOrder.items.map( item => ({
+            ...item.toJSON(),
+            imagePath: `${TRASH_IMAGE_DIR}/${item.imagePath }`
+        }))
     }
     res.render('portfolio/success', {order});
 }
@@ -170,7 +174,7 @@ exports.createOrder = async (req, res) => {
             trashId: trash.id,
             title: trash.title,
             categoryName: trash.category.name,
-            imageUrl: trash.imageUrl,
+            imagePath: trash.imagePath,
             icon: trash.category.icon,
             quantity,
             unit: trash.unit,

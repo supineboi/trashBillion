@@ -67,9 +67,9 @@ block content
                     each item in investments
                         article.portfolio-item
                             .item-icon
-                                if item.imageUrl
+                                if item.imagePath
                                     img(
-                                        src=item.imageUrl
+                                        src=item.imagePath
                                         alt=item.title
                                         loading="lazy"
                                     )
