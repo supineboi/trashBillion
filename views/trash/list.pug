@@ -135,6 +135,12 @@ block content
                                         name="quantity"
                                         value="1"
                                     )
+                                    
+                                    input(
+                                        type="hidden"
+                                        name="_csrf"
+                                        value=csrfToken
+                                    )
 
                                     button.add-portfolio-btn(type="submit")
                                         span +

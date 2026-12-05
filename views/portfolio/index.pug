@@ -93,6 +93,7 @@ block content
 
                             form(action="/portfolio/remove" method="POST")
                                 input(type="hidden" name="listingId" value=item.id)
+                                input(type="hidden" name="_csrf" value=csrfToken)
                                 button.remove-button(type="submit" aria-label="Remove investment") ×
 
                 .portfolio-actions

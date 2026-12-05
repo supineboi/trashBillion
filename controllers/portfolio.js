@@ -116,6 +116,7 @@ exports.addToPortfolio = async (req, res) => {
         portfolio.quantity = Number(portfolio.quantity) + Number(quantity);
         await portfolio.save();
     }
+    req.session.success = {message: "Item added to portfolio!"};
     res.redirect('/trash')
 }
 

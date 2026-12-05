@@ -140,7 +140,8 @@ block content
                                 required
                             )
                             span I accept that this entire transaction is fictional.
-
+                        
+                        input(type="hidden" name="_csrf" value=csrfToken)
                         button.confirm-button(type="submit")
                             | CONFIRM MY QUESTIONABLE DECISION ↗
 

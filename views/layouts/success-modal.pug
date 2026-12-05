@@ -25,12 +25,9 @@ if successMessages.length
                 ) ×
 
             .success-modal-content
-                span.success-modal-eyebrow SUCCESSFULLY COMPLETED
-
-                h2#successModalTitle Looking good!
-
+                h2#successModalTitle Success!
                 p#successModalDescription
-                    | Your request was completed successfully.
+                    | Everything went through successfully.
 
                 ul.success-modal-list
                     each message in successMessages
@@ -39,9 +36,7 @@ if successMessages.length
                             span.success-item-message= message
 
             .success-modal-footer
-                span #{successMessages.length} #{successMessages.length === 1 ? 'UPDATE' : 'UPDATES'} COMPLETED
-
-                button.success-modal-button(
+                button.success-modal-action(
                     type="button"
                     data-close-success
                 ) GOT IT

@@ -1,16 +1,21 @@
-const { generateId, icons, formatNumber } = require('../utils/helpers');
-const {Trash, Category, User} = require('../models/sequelize');
+const { generateId, formatNumber } = require('../utils/helpers');
+const {Trash, Category} = require('../models/sequelize');
 
 exports.getList = async (req,res) => {
     // res.sendFile(path.join(__dirname, '..', 'views', 'sellList.html'));
-    
+    const {success} = req.session;
+    delete req.session.success;
+
     const trashList = await Trash.findAll();
-    res.render('trash/list', { items: trashList.map(trash => ({
-        ...trash.toJSON(),
-        quantity: formatNumber(trash.quantity),
-        growth: formatNumber(trash.growth),
-        valuation: formatNumber(trash.valuation, true)
-    })) });
+    res.render('trash/list', { 
+        items: trashList.map(trash => ({
+            ...trash.toJSON(),
+            quantity: formatNumber(trash.quantity),
+            growth: formatNumber(trash.growth),
+            valuation: formatNumber(trash.valuation, true),
+        })),
+        success 
+    });
 }
 
 exports.getTrash = async (req,res, next) => {
