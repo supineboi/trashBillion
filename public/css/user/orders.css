@@ -104,7 +104,7 @@
 
 .order-card {
     display: grid;
-    grid-template-columns: minmax(180px, 1.4fr) minmax(120px, 1fr) minmax(130px, 1fr) auto auto;
+    grid-template-columns: minmax(180px, 1.4fr) minmax(120px, 1fr) minmax(130px, 1fr) auto auto auto;
     align-items: center;
     gap: 20px;
     padding: 22px;
@@ -204,6 +204,28 @@
     font-size: 12px;
     text-decoration: none;
     white-space: nowrap;
+}
+
+.invoice-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border: 1px solid var(--accent-color);
+    border-radius: 6px;
+    background: var(--accent-color);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.4px;
+    transition: all 0.2s ease;
+}
+
+.invoice-btn:hover {
+    background: transparent;
+    color: var(--accent-color);
 }
 
 .order-action span {

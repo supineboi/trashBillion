@@ -1,5 +1,7 @@
-const {Order, OrderItem, Trash, Category} = require("../models/sequelize")
+const {Order, OrderItem, Trash, Category, User} = require("../models/sequelize");
+const generateInvoice = require("../utils/generateInvoice");
 const { formatDate, formatNumber } = require("../utils/helpers")
+const { PDFDocument } = require('pdfkit');
 const TRASH_IMAGE_DIR = process.env.TRASH_IMAGE_DIR;
 
 exports.orderPage = async (req,res) => {
@@ -35,7 +37,7 @@ exports.orderDetails = async (req, res, next) => {
     });
 
     if(!userOrder){
-        next();
+        return next();
     }
 
     const order = {
@@ -91,4 +93,44 @@ exports.getTrash = async (req, res) => {
         totalTrash: trash.length,
         totalActiveTrash: totalActiveTrash.length
     });
+}
+
+exports.getInvoice = async (req, res, next) => {
+    const {id} = req.params;
+    const {id: userId} = req.user;
+
+    const userOrder = await Order.findOne({
+        where: {
+            id,
+            userId
+        },
+        include: [
+            {
+               model: OrderItem,
+                as: 'items'
+            },
+            {
+                model: User,
+                as: 'buyer'
+            }
+        ]
+    });
+
+    if(!userOrder){
+        return next();
+    }
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader(
+        'Content-Disposition',
+        `inline; filename="invoice-${userOrder.orderNumber}.pdf"`
+    );
+    const doc = new PDFDocument({margin: 15});
+    doc.pipe(res);
+    const order = {
+        ...userOrder.toJSON(),
+        date: formatDate(userOrder.createdAt),
+
+    }
+    generateInvoice(doc, order);
+    doc.end();
 }

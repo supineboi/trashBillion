@@ -68,10 +68,12 @@ block content
                             .order-value
                                 span.order-label PORTFOLIO VALUE
                                 strong ₹#{order.totalAmount.toLocaleString("en-IN")}
-
                             .order-status
                                 span.status-badge(class=`status-${order.status}`)= order.status
-
+                            .order-status
+                                a.invoice-btn(href=`/user/orders/${order.id}/invoice`)
+                                    span 🧾
+                                    span Invoice
                             a.order-action(href=`/user/orders/${order.id}`) View details
                                 span →
             else
