@@ -37,6 +37,10 @@ const hashToken = (token) => {
         .digest('hex');
 };
 
+const getGrowthPercentage = (initial, current) => {
+    return ((current - initial)/initial)*100
+}
+
 module.exports = {
     formatNumber,
     generateId,
@@ -44,5 +48,6 @@ module.exports = {
     makeHash,
     matchHash,
     generateToken,
-    hashToken
+    hashToken,
+    getGrowthPercentage
 };

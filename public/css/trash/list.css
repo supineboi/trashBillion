@@ -175,11 +175,59 @@ h1 span {
     right: 15px;
     padding: 7px 10px;
     border-radius: 30px;
-    background: #c6ff4d18;
-    color: var(--green);
     font-size: 10px;
     font-weight: 800;
     text-transform: uppercase;
+    border: 1px solid;
+}
+
+/* Draft */
+.status.draft {
+    background: #9ca3af20;
+    color: #9ca3af;
+    border-color: #9ca3af60;
+}
+
+/* Active */
+.status.active {
+    background: #c7ff4d25;
+    color: #c7ff4d;
+    border-color: #c7ff4d70;
+}
+
+/* Inactive */
+.status.inactive {
+    background: #64748b25;
+    color: #94a3b8;
+    border-color: #64748b70;
+}
+
+/* Owned */
+.status.owned {
+    background: #3b82f625;
+    color: #60a5fa;
+    border-color: #3b82f670;
+}
+
+/* Resale */
+.status.resale {
+    background: #a855f725;
+    color: #c084fc;
+    border-color: #a855f770;
+}
+
+/* Withdrawn */
+.status.withdrawn {
+    background: #f9731625;
+    color: #fb923c;
+    border-color: #f9731670;
+}
+
+/* Retired */
+.status.retired {
+    background: #52525b30;
+    color: #a1a1aa;
+    border-color: #71717a70;
 }
 
 .card-body {

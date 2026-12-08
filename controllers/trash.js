@@ -1,4 +1,4 @@
-const { generateId, formatNumber } = require('../utils/helpers');
+const { generateId, formatNumber, getGrowthPercentage } = require('../utils/helpers');
 const {Trash, Category, Unit} = require('../models/sequelize');
 const TRASH_IMAGE_DIR = process.env.TRASH_IMAGE_DIR;
 
@@ -11,6 +11,9 @@ exports.getList = async (req,res) => {
     const offset = Number(req.query.offset) || 0;
 
     const {rows: trashList, count} = await Trash.findAndCountAll({
+        where: {
+            status: 'active'
+        },
         limit,
         offset
     });
@@ -21,7 +24,12 @@ exports.getList = async (req,res) => {
             ...trash.toJSON(),
             imagePath: `${TRASH_IMAGE_DIR}/${trash.imagePath}`,
             quantity: formatNumber(trash.quantity),
-            growth: formatNumber(trash.growth),
+            growth: formatNumber(
+                getGrowthPercentage(
+                    trash.initial_valuation,
+                    trash.valuation
+                )
+            ),
             valuation: formatNumber(trash.valuation, true),
         })),
         success,
@@ -63,27 +71,28 @@ exports.trashPage = async (req,res) => {
 }
 
 exports.createTrash = async (req, res) => {
-    const user = req.user;
+    const {id: sellerId} = req.user;
     const {
         title,
-        categoryId,
         description,
+        categoryId,
         quantity,
         unit,
         valuation,
         location,
-        discoveryContext
+        discoveryContext,
+        status = 'draft',
+        parent = null
     } = req.body;
     const {filename} = req.file || {};
-
-    const categories = await Category.findAll({
-        include: {
-            model: Unit,
-            as: 'units'
-        }
-    });
-
+    
     if(!filename){
+        const categories = await Category.findAll({
+            include: {
+                model: Unit,
+                as: 'units'
+            }
+        });
         return res.render('trash/sell', {
             categories,
             errors: {
@@ -102,24 +111,21 @@ exports.createTrash = async (req, res) => {
         })
     }
 
-    let sellerId = req.body.sellerId;
-
-    if(!sellerId){
-        sellerId = user.id
-    }
-
     await Trash.create({
-        id: generateId(),
         title,
         description,
+        categoryId,
+        imagePath: filename,
+        initial_quantity: quantity,
         quantity,
         unit,
+        initial_valuation: valuation,
         valuation,
         location,
         discoveryContext,
-        imagePath: filename,
-        categoryId,
-        sellerId
+        sellerId,
+        parent,
+        status
     });
     // res.status(200).sendFile(path.join(__dirname, '..', 'views', 'sellList.html'));
     res.redirect('/trash');

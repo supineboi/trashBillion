@@ -70,6 +70,7 @@ block content
                     type="file"
                     name="assetImage"
                     accept="image/*"
+                    required
                 )
 
             .sell-section
@@ -138,6 +139,7 @@ block content
                   name="discoveryContext"
                   rows="3"
                   placeholder="Where did this legendary asset come from?"
+                  required
                 )= oldData.discoveryContext || ''
 
             .sell-submit-area
@@ -146,7 +148,18 @@ block content
                 | No actual sale, payment or delivery will take place.
 
               input(type="hidden" name="_csrf" value=csrfToken)
-              button.sell-submit(type="submit") PUBLISH MY ASSET ↗
+
+              .sell-grid
+                button.sell-submit.sell-draft(
+                  type="submit"
+                  name="status"
+                  value="draft"
+                ) SAVE AS DRAFT ↓
+                button.sell-submit(
+                  type="submit"
+                  name="status"
+                  value="active"
+                ) PUBLISH MY ASSET ↗
 
         aside.sell-sidebar
           .sell-tip-card

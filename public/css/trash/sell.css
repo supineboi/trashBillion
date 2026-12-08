@@ -180,6 +180,17 @@
   background: #d6ff80;
 }
 
+.sell-draft {
+  background: #292d25;
+  color: #d1d5cc;
+  border: 1px solid #454a40;
+}
+
+.sell-draft:hover {
+  background: #363c31;
+  color: #c5ff42;
+}
+
 .sell-sidebar {
   position: sticky;
   top: 24px;
