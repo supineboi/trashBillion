@@ -36,6 +36,8 @@ associate(User, Portfolio, "userId", "portfolios", "user");
 
 associate(Trash, Portfolio, "trashId", "portfolioEntries", "trash");
 
+associate(Trash, Trash, "parent", "childTrash", "parentTrash");
+
 associate(User, Order, "userId", "orders", "buyer");
 
 associate(Order, OrderItem, "orderId", "items", "order");

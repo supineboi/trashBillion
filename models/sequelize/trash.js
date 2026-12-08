@@ -15,8 +15,19 @@ module.exports = (sequelize, DataTypes) => {
         defaultValue: generateId
       },
 
-      sellerId: {
-        type: DataTypes.INTEGER,
+      title: {
+        type: DataTypes.STRING(150),
+        allowNull: false,
+        unique: true
+      },
+
+      description: {
+        type: DataTypes.TEXT,
+        allowNull: false,
+      },
+  
+      categoryId: {
+        type: DataTypes.STRING(25),
         allowNull: false,
       },
 
@@ -24,58 +35,65 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.STRING(2048),
         allowNull: false
       },
-
-      categoryId: {
-        type: DataTypes.STRING(25),
+      
+      initial_quantity: {
+        type: DataTypes.DECIMAL(10, 2),
         allowNull: false,
-      },
-
-      title: {
-        type: DataTypes.STRING(150),
-        allowNull: false,
-      },
-
-      description: {
-        type: DataTypes.TEXT,
-        allowNull: false,
-      },
-
-      growth: {
-        type: DataTypes.DECIMAL(8, 2),
-        allowNull: false,
-        defaultValue: 0,
       },
       
       quantity: {
         type: DataTypes.DECIMAL(10, 2),
         allowNull: false,
       },
-
+      
       unit: {
         type: DataTypes.STRING(20),
         allowNull: false,
       },
 
-      location: {
-        type: DataTypes.STRING(150),
+      initial_valuation: {
+        type: DataTypes.DECIMAL(12, 2),
         allowNull: false,
-      },
-
-      discoveryContext: {
-        type: DataTypes.STRING(255),
-        allowNull: true,
       },
 
       valuation: {
         type: DataTypes.DECIMAL(12, 2),
         allowNull: false,
-        defaultValue: 0,
+      },
+      
+      location: {
+        type: DataTypes.STRING(150),
+        allowNull: false,
+      },
+      
+      discoveryContext: {
+        type: DataTypes.STRING(255),
+        allowNull: false
       },
 
-      status: {
-        type: DataTypes.ENUM("active", "inactive", "sold"),
+      // Internal Properties
+      sellerId: {
+        type: DataTypes.INTEGER,
         allowNull: false,
-        defaultValue: "active",
+      },
+
+      parent: {
+        type: DataTypes.INTEGER,
+        allowNull: true
+      },
+      
+      status: {
+        type: DataTypes.ENUM(
+          "draft",
+          "active", 
+          "inactive", 
+          "owned",
+          "resale",
+          "withdrawn",
+          "retired"
+        ),
+        allowNull: false,
+        defaultValue: "draft",
       },
     },
     {
