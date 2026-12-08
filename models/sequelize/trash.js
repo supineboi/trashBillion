@@ -24,7 +24,7 @@ module.exports = (sequelize, DataTypes) => {
       },
 
       categoryId: {
-        type: DataTypes.INTEGER,
+        type: DataTypes.STRING(25),
         allowNull: false,
       },
 

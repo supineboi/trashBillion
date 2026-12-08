@@ -8,21 +8,25 @@ module.exports = (sequelize, DataTypes) => {
   const Category = sequelize.define(
     "Category",
     {
-      id: {
-        type: DataTypes.INTEGER,
+      _id: {
+        type: DataTypes.STRING(25),
         primaryKey: true,
-        autoIncrement: true,
       },
 
       name: {
-        type: DataTypes.STRING(100),
+        type: DataTypes.STRING(50),
         allowNull: false,
         unique: true,
       },
 
+      description: {
+         type: DataTypes.STRING(250),
+         allowNull: false
+      },
+
       icon: {
         type: DataTypes.STRING(20),
-        allowNull: true,
+        allowNull: false,
       },
     },
     {

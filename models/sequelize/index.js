@@ -11,6 +11,8 @@ const Trash = require("./trash")(sequelize, DataTypes);
 const Portfolio = require("./portfolio")(sequelize, DataTypes);
 const Order = require("./order")(sequelize, DataTypes);
 const OrderItem = require("./orderItem")(sequelize, DataTypes);
+const Unit = require('./unit')(sequelize, DataTypes);
+const CategoryUnit = require('./categoryUnit')(sequelize, DataTypes);
 
 // Reusable association helper
 const associate = (Parent, Child, foreignKey, parentAlias, childAlias) => {
@@ -26,7 +28,6 @@ const associate = (Parent, Child, foreignKey, parentAlias, childAlias) => {
 };
 
 // Define associations
-
 associate(User, Trash, "sellerId", "createdTrash", "seller");
 
 associate(Category, Trash, "categoryId", "trashListings", "category");
@@ -41,41 +42,63 @@ associate(Order, OrderItem, "orderId", "items", "order");
 
 associate(Trash, OrderItem, "trashId", "orderItems", "trash");
 
+Category.belongsToMany(Unit, {
+  through: CategoryUnit,
+  foreignKey: "categoryId",
+  otherKey: "unitId",
+  as: "units",
+});
+
+Unit.belongsToMany(Category, {
+  through: CategoryUnit,
+  foreignKey: "unitId",
+  otherKey: "categoryId",
+  as: "categories",
+});
+
 // ===================
+const seedUnits = async () => {
+  try {
+    const file = await fs.readFile(
+      path.join(__dirname, '..', '..', 'data', 'units.json'),
+      'utf-8'
+    )
+    const data = JSON.parse(file);
+    await Unit.bulkCreate(data);
+  } catch(err) {
+    console.log("[Error] Seeding Units : ",err)
+  }
+}
 
-const loadDefaults = async () => {
-  const skipFiles =  [
-    'trashes.json',
-    'users.json'
-  ]
-  const folderPath = path.join(__dirname, '..', '..', 'data');
-
-    try {
-        const files = await fs.readdir(folderPath);
-        for (const file of files) {
-            if(skipFiles.includes(file)) continue;
-            const filePath = path.join(folderPath, file);
-            const content = await fs.readFile(filePath, 'utf-8');
-            const data = JSON.parse(content);
-
-            for(const entry of data){
-               await Category.create(entry)
-            }
-        }
-
-    } catch (error) {
-        console.error(error);
-    }
-};
+const seedCategories = async () => {
+  try {
+    const file = await fs.readFile(
+      path.join(__dirname, '..', '..', 'data', 'categories.json'),
+      'utf8'
+    );
+    const data = JSON.parse(file);
+    
+    await Promise.all(
+      data.map( async ({units, ...category}) => {
+        const categoryInstance = await Category.create(category);
+        await categoryInstance.addUnit(units);
+      })
+    )
+  } catch(err) {
+    console.log("[Error] Seeding Categories : ",err)
+  }
+}
 
 function initializeModels(){
     console.log("Initialize Sequelize -->")
     sequelize.sync({
-        // force: true
+        // force: true // drop the table and create them if exist
+        // alter: true // check table if exist add only missing things
     })
     .then( async res => {
-      // loadDefaults()
       console.log("DATABASE CONNECTED SUCCESSFULLY!")
+      // await seedUnits();
+      // await seedCategories();
     })
     .catch(err => console.log("DATABASE NOT CONNECTED! :: ",err));
 }
@@ -89,4 +112,5 @@ module.exports = {
   Portfolio,
   Order,
   OrderItem,
+  Unit
 };

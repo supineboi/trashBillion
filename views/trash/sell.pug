@@ -41,12 +41,17 @@ block content
 
                 .sell-field
                   label(for="categoryId") Category
-                  select#categoryId(name="categoryId" required)
+                  select#categoryId(
+                    name="categoryId" 
+                    required
+                    onchange="onCategoryChange(this)"
+                  )
                       option(value="" selected disabled) Select a category
                       each category in categories
                         option(
-                          value=category.id
-                          selected=category.id == oldData.categoryId
+                          data-units=JSON.stringify(category.units)
+                          value=category._id
+                          selected=category._id == oldData.categoryId
                         ) #{category.icon} #{category.name}
 
               .sell-field
@@ -89,13 +94,12 @@ block content
 
                 .sell-field
                   label(for="unit") Unit
-                  select#unit(name="unit" required)
+                  select#unit(
+                    name="unit" 
+                    required
+                    data-oldvalue= oldData.unit
+                  )
                     option(value="" selected disabled) Select unit
-                    each value, key in units  
-                      option(
-                        value=key
-                        selected = key === oldData.unit
-                      ) #{value}
 
               .sell-field
                 label(for="valuation") valuation (₹)
@@ -173,3 +177,7 @@ block content
               | Listing trash here doesn't mean it has been cleaned up.
               | The real-world problem still exists.
 
+  script(
+    src="/js/sell.js"
+    defer
+    )

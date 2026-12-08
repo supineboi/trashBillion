@@ -5,7 +5,6 @@ const path = require('path');
 const session = require('express-session') ;
 const { csrfSync } = require("csrf-sync");
 const multer = require('multer');
-const { units } = require('./utils/helpers');
 const upload = require('./middleware/multer');
 
 // Dabtabase connection
@@ -28,7 +27,12 @@ const trashRoutes = require('./routes/trash');
 const portfolioRoutes = require('./routes/portfolio')
 
 const { notFoundPage } = require('./controllers/error');
-const {initializeModels, Category} = require('./models/sequelize');
+const {
+  initializeModels, 
+  Category,
+  Unit
+} = require('./models/sequelize');
+const unit = require('./models/sequelize/unit');
 
 const SECRET_KEY = process.env.SECRET_KEY;
 
@@ -75,10 +79,14 @@ app.use(async (err, req, res, next) => {
             err.code === 'LIMIT_FILE_SIZE' &&
             req.path === '/trash/sell'
         ) {
-          const categories = await Category.findAll();
+          const categories = await Category.findAll({
+            include: {
+              model: Unit,
+              as: 'units'
+            }
+          });
 
           return res.render('trash/sell', {
-              units,
               categories,
               oldData: req.body,
               errors: {
