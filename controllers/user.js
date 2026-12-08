@@ -136,3 +136,7 @@ exports.getInvoice = async (req, res, next) => {
     generateInvoice(doc, order);
     doc.end();
 }
+
+exports.getPortfolio = async (req, res) => {
+    return res.render("user/portfolio")
+}

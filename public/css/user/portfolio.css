@@ -1,0 +1,599 @@
+
+/* =========================================
+   PORTFOLIO PAGE
+========================================= */
+
+.portfolio-page {
+    width: min(1210px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 65px 0 80px;
+    color: #f4f4ed;
+}
+
+
+/* =========================================
+   HERO + WALLET
+========================================= */
+
+.portfolio-top {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 35px;
+    align-items: stretch;
+    margin-bottom: 25px;
+}
+
+/* Hero */
+
+.portfolio-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 20px 0;
+}
+
+.hero-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.portfolio-hero h1 {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.portfolio-hero h1 span {
+    color: var(--green);
+}
+
+.hero-description {
+    max-width: 550px;
+    margin: 14px 0 0;
+    color: #999b91;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   WALLET
+========================================= */
+
+.wallet-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    margin: 0;
+    padding: 25px;
+    border: 1px solid #292a25;
+    border-radius: 8px;
+    background: #171815;
+}
+
+.wallet-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.wallet-heading h2 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.wallet-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: rgba(198, 255, 77, 0.10);
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+.wallet-balance {
+    margin-top: 22px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(32px, 4vw, 43px);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+}
+
+.wallet-description {
+    margin: 5px 0 18px;
+    color: #999b91;
+    font-size: 12px;
+}
+
+.add-money-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 42px;
+    border-radius: 25px;
+    background: #f4f4ed;
+    color: #10110e;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.add-money-button span {
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.add-money-button:hover {
+    background: var(--green);
+    transform: translateY(-2px);
+}
+
+.wallet-footnote {
+    margin: 13px 0 0;
+    color: #999b91;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.wallet-footnote a {
+    margin-left: 4px;
+    color: #f4f4ed;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.wallet-footnote a:hover {
+    color: var(--green);
+}
+
+
+/* =========================================
+   FINANCIAL SUMMARY
+========================================= */
+
+.financial-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.summary-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #252620;
+    background: #171815;
+    transition: border-color 0.2s ease;
+}
+
+.summary-card:hover {
+    border-color: #45483b;
+}
+
+.summary-label {
+    display: block;
+    color: #a2a49c;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.summary-card h2 {
+    margin: 13px 0 9px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(25px, 3.5vw, 36px);
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.summary-note {
+    display: block;
+    color: #999b91;
+    font-size: 12px;
+}
+
+.positive {
+    color: var(--green) !important;
+}
+
+.negative {
+    color: #ff7777 !important;
+}
+
+
+/* =========================================
+   ASSET COLLECTION
+========================================= */
+
+.asset-collection {
+    margin-top: 55px;
+}
+
+.collection-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.collection-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.collection-heading h2 {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.collection-count {
+    color: #999b91;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   ASSET CARDS
+========================================= */
+
+.asset-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.asset-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #292a25;
+    background: #171815;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.asset-card:hover {
+    border-color: #50534a;
+    transform: translateY(-3px);
+}
+
+.asset-image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 180px;
+    overflow: hidden;
+    background: #22231e;
+}
+
+.asset-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.asset-card:hover .asset-image img {
+    transform: scale(1.04);
+}
+
+.asset-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 48px;
+}
+
+.asset-category {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    padding: 6px 9px;
+    background: rgba(16, 17, 14, 0.9);
+    color: #f4f4ed;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.asset-content {
+    padding: 17px;
+}
+
+.asset-content h3 {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.asset-quantity {
+    margin: 7px 0 15px;
+    color: #999b91;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+}
+
+
+/* Asset financial details */
+
+.asset-financials {
+    padding: 12px 0;
+    border-top: 1px solid #292a25;
+    border-bottom: 1px solid #292a25;
+}
+
+.asset-financial-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 6px 0;
+}
+
+.asset-financial-row span {
+    color: #999b91;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.asset-financial-row strong {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* Asset returns */
+
+.asset-returns {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.asset-returns span {
+    color: #999b91;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.asset-returns strong {
+    font-size: 12px;
+}
+
+
+/* Asset details link */
+
+.asset-details-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background: #25271f;
+    color: #f4f4ed;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.asset-details-link:hover {
+    background: var(--green);
+    color: #10110e;
+}
+
+
+/* =========================================
+   EMPTY COLLECTION
+========================================= */
+
+.empty-collection {
+    padding: 55px 20px;
+    border: 1px dashed #3a3b34;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 38px;
+}
+
+.empty-collection h3 {
+    margin: 14px 0 8px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 20px;
+}
+
+.empty-collection p {
+    margin: 0 0 20px;
+    color: #999b91;
+    font-size: 13px;
+}
+
+.empty-collection a {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.empty-collection a:hover {
+    color: #e0ff9b;
+}
+
+
+/* =========================================
+   DISCLAIMER
+========================================= */
+
+.portfolio-disclaimer {
+    margin-top: 35px;
+    padding-top: 17px;
+    border-top: 1px solid #292a25;
+}
+
+.portfolio-disclaimer p {
+    margin: 0;
+    color: #777970;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .portfolio-top {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 20px;
+    }
+
+    .portfolio-hero h1 {
+        font-size: 43px;
+    }
+
+    .wallet-section {
+        padding: 20px;
+    }
+
+    .asset-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .portfolio-page {
+        width: calc(100% - 32px);
+        padding: 40px 0 55px;
+    }
+
+    .portfolio-top {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin-bottom: 18px;
+    }
+
+    .portfolio-hero {
+        padding: 10px 0;
+    }
+
+    .portfolio-hero h1 {
+        font-size: clamp(37px, 9vw, 46px);
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .wallet-section {
+        padding: 22px;
+    }
+
+    .wallet-balance {
+        font-size: 38px;
+    }
+
+    .financial-summary {
+        gap: 8px;
+    }
+
+    .summary-card {
+        padding: 15px;
+    }
+
+    .summary-card h2 {
+        font-size: 25px;
+    }
+
+    .summary-label {
+        font-size: 10px;
+    }
+
+    .summary-note {
+        font-size: 10px;
+    }
+
+    .asset-collection {
+        margin-top: 40px;
+    }
+
+    .collection-heading h2 {
+        font-size: 18px;
+    }
+
+    .asset-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .asset-image {
+        height: 215px;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .financial-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-hero h1 {
+        font-size: 36px;
+    }
+
+    .collection-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

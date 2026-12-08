@@ -1,0 +1,187 @@
+
+extends ../layouts/base.pug
+
+block stylesheet
+    link(rel="stylesheet" href="/css/user/portfolio.css")
+
+block content
+    - const holdings = investments || []
+    - const totalValue = holdings.reduce((sum, item) => sum + Number(item.currentValue || 0), 0)
+    - const totalInvestment = holdings.reduce((sum, item) => sum + Number(item.purchaseValue || 0), 0)
+    - const totalReturns = totalValue - totalInvestment
+    - const returnPercentage = totalInvestment > 0 ? (totalReturns / totalInvestment) * 100 : 0
+    - const totalQuantity = holdings.reduce((sum, item) => sum + Number(item.quantity || 0), 0)
+    - const walletBalance = Number(wallet?.balance || 0)
+
+    main.portfolio-page
+
+        //- ========================================
+        //- HERO + WALLET
+        //- ========================================
+
+        section.portfolio-top
+
+            //- Hero - Left
+            .portfolio-hero
+                span.hero-eyebrow YOUR FINANCIAL MASTERPIECE
+
+                h1
+                    | YOUR TRASH.
+                    br
+                    span YOUR EMPIRE.
+
+                p.hero-description
+                    | Every great investor starts somewhere.
+                    | Apparently, you started in a garbage dump.
+
+            //- Wallet - Right
+            section.wallet-section
+                .wallet-heading
+                    h2 YOUR WALLET
+
+                    span.wallet-status
+                        span.status-dot
+                        | ACTIVE
+
+                .wallet-balance
+                    | ₹#{walletBalance.toLocaleString("en-IN", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
+
+                p.wallet-description Available virtual credits
+
+                a.add-money-button(href="/user/wallet/add")
+                    span +
+                    | ADD MONEY
+
+                p.wallet-footnote
+                    | Manage virtual credits and view wallet transactions.
+                    a(href="/user/wallet/transactions") View transactions ↗
+
+
+        //- ========================================
+        //- FINANCIAL SUMMARY
+        //- ========================================
+
+        section.financial-summary
+
+            article.summary-card
+                span.summary-label TOTAL PORTFOLIO VALUE
+
+                h2
+                    | ₹#{totalValue.toLocaleString("en-IN", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
+
+                span.summary-note(class=totalReturns >= 0 ? "positive" : "negative")
+                    | #{returnPercentage >= 0 ? "+" : ""}#{returnPercentage.toFixed(1)}% fictional returns
+
+            article.summary-card
+                span.summary-label WALLET BALANCE
+
+                h2
+                    | ₹#{walletBalance.toLocaleString("en-IN", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
+
+                span.summary-note Available credits
+
+            article.summary-card
+                span.summary-label ASSETS OWNED
+
+                h2= holdings.length
+
+                span.summary-note
+                    | #{totalQuantity} total units
+
+            article.summary-card
+                span.summary-label UNREALIZED RETURNS
+
+                h2(class=totalReturns >= 0 ? "positive" : "negative")
+                    | #{totalReturns >= 0 ? "+" : "-"}₹#{Math.abs(totalReturns).toLocaleString("en-IN", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
+
+                span.summary-note Estimated profit / loss
+
+
+        //- ========================================
+        //- ASSET COLLECTION
+        //- ========================================
+
+        section.asset-collection
+
+            .collection-heading
+                div
+                    span.collection-eyebrow YOUR INVESTMENTS
+                    h2 YOUR ASSET COLLECTION
+
+                span.collection-count
+                    | #{holdings.length} ASSETS
+
+            if holdings.length
+
+                .asset-grid
+                    each item in holdings
+
+                        article.asset-card
+
+                            .asset-image
+                                if item.imagePath
+                                    img(
+                                        src=item.imagePath
+                                        alt=item.title
+                                        loading="lazy"
+                                    )
+                                else
+                                    .asset-image-placeholder
+                                        span= item.icon || "🗑️"
+
+                                span.asset-category
+                                    | #{item.icon || "🗑️"} #{item.category || "OTHER"}
+
+                            .asset-content
+
+                                h3= item.title
+
+                                p.asset-quantity
+                                    | OWNED: #{item.quantity} #{item.unit}
+
+                                .asset-financials
+
+                                    .asset-financial-row
+                                        span PURCHASE VALUE
+                                        strong
+                                            | ₹#{Number(item.purchaseValue || 0).toLocaleString("en-IN")}
+
+                                    .asset-financial-row
+                                        span CURRENT VALUE
+                                        strong
+                                            | ₹#{Number(item.currentValue || 0).toLocaleString("en-IN")}
+
+                                - const itemReturns = Number(item.currentValue || 0) - Number(item.purchaseValue || 0)
+
+                                .asset-returns(class=itemReturns >= 0 ? "positive" : "negative")
+                                    span UNREALIZED RETURNS
+
+                                    strong
+                                        | #{itemReturns >= 0 ? "+" : "-"}₹#{Math.abs(itemReturns).toLocaleString("en-IN")}
+
+                                a.asset-details-link(href=`/user/portfolio/${item.id}`)
+                                    | INSPECT ASSET
+                                    span ↗
+
+            else
+
+                .empty-collection
+                    span.empty-icon 🗑️
+
+                    h3 Your empire is looking a little empty.
+
+                    p
+                        | You haven't acquired any questionable assets yet.
+
+                    a(href="/trash")
+                        | EXPLORE MARKET ↗
+
+
+        //- ========================================
+        //- DISCLAIMER
+        //- ========================================
+
+        footer.portfolio-disclaimer
+            p
+                | Portfolio values are estimated market values.
+                | Unrealized returns are not wallet credits or guaranteed sale proceeds.

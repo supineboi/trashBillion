@@ -2,6 +2,7 @@ const sequelize = require('../../config/sequelize')
 const { DataTypes } = require("sequelize");
 const fs = require('fs/promises');
 const path = require("path");
+const { makeHash } = require('../../utils/helpers');
 
 
 // Import models
@@ -72,6 +73,28 @@ Unit.belongsToMany(Category, {
 });
 
 // ===================
+const seedUsers = async () => {
+  try {
+    const file = await fs.readFile(
+      path.join(__dirname, '..', '..', 'data', 'users.json'),
+      'utf-8'
+    )
+    const data = JSON.parse(file);
+    await Promise.all(data.map( async user => {
+      const hashedPassword = await makeHash(user.password);
+
+      await User.create({
+        firstName: user.firstName,
+        lastName: user.lastName,
+        email: user.email,
+        password: hashedPassword
+      })
+    }))
+  } catch(err) {
+    console.log("[Error] Seeding Units : ",err)
+  }
+}
+
 const seedUnits = async () => {
   try {
     const file = await fs.readFile(
@@ -104,16 +127,37 @@ const seedCategories = async () => {
   }
 }
 
+const seedData = async (tables = []) => {
+  const seedMapping = {
+    user: seedUsers,
+    category: seedCategories,
+    unit: seedUnits
+  }
+
+  await Promise.all(tables.map( async table => {
+    if (seedMapping[table]) {
+      await seedMapping[table]();
+    } else {
+      console.log(`No seed function found for table: ${table}`);
+    }
+  }))
+
+}
+
+
 function initializeModels(){
     console.log("Initialize Sequelize -->")
     sequelize.sync({
-        force: true // drop the table and create them if exist
+        // force: true // drop the table and create them if exist
         // alter: true // check table if exist add only missing things
     })
     .then( async res => {
       console.log("DATABASE CONNECTED SUCCESSFULLY!")
-      // await seedUnits();
-      // await seedCategories();
+      await seedData([
+        //  "user",
+        //  "category",
+        //  "unit"
+       ])
     })
     .catch(err => console.log("DATABASE NOT CONNECTED! :: ",err));
 }
