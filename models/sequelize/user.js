@@ -1,4 +1,4 @@
-const { makeHash } = require("../../utils/helpers");
+const { generateId } = require("../../utils/helpers");
 
 /**
  * @param {import("sequelize").Sequelize} sequelize
@@ -12,7 +12,7 @@ module.exports = (sequelize, DataTypes) => {
       id: {
         type: DataTypes.INTEGER,
         primaryKey: true,
-        autoIncrement: true,
+        defaultValue: generateId
       },
 
       firstName: {

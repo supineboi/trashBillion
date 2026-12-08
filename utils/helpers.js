@@ -15,7 +15,7 @@ const formatNumber = (val, isCurrency = false) => {
     }
     return Number(val).toLocaleString("en-IN", options )
 };
-const generateId = () => Math.floor(100000 + Math.random() * 900000);
+const generateId = () => crypto.randomInt(100000, 1000000);
 
 const formatDate = (date) => new Date(date).toLocaleDateString("en-IN", {
     day: "numeric",

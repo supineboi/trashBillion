@@ -1,9 +1,10 @@
+const { generateId } = require("../../utils/helpers");
+
 /**
  * @param {import("sequelize").Sequelize} sequelize
  * @param {typeof import("sequelize").DataTypes} DataTypes
  * @returns {import("sequelize").ModelStatic<import("sequelize").Model>}
  */
-
 module.exports = (sequelize, DataTypes) => {
   const OrderItem = sequelize.define(
     "OrderItem",
@@ -11,7 +12,7 @@ module.exports = (sequelize, DataTypes) => {
       id: {
         type: DataTypes.INTEGER,
         primaryKey: true,
-        autoIncrement: true,
+        defaultValue: generateId
       },
 
       orderId: {
