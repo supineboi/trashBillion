@@ -6,8 +6,8 @@ const { generateId } = require("../../utils/helpers");
  * @returns {import("sequelize").ModelStatic<import("sequelize").Model>}
  */
 module.exports = (sequelize, DataTypes) => {
-  const Portfolio = sequelize.define(
-    "Portfolio",
+  const Cart = sequelize.define(
+    "Cart",
     {
       id: {
         type: DataTypes.INTEGER,
@@ -32,7 +32,7 @@ module.exports = (sequelize, DataTypes) => {
       },
     },
     {
-      tableName: "Portfolio",
+      tableName: "Cart",
       timestamps: true,
       indexes: [
         {
@@ -43,5 +43,5 @@ module.exports = (sequelize, DataTypes) => {
     }
   );
 
-  return Portfolio;
+  return Cart;
 };

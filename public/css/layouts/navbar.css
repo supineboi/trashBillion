@@ -1,4 +1,8 @@
 
+/* =========================
+   NAVBAR
+========================= */
+
 nav {
     min-height: 90px;
     padding: 0 8%;
@@ -9,6 +13,8 @@ nav {
     border-bottom: 1px solid #ffffff15;
     background-color: var(--bg);
 }
+
+/* Logo */
 
 .logo {
     flex-shrink: 0;
@@ -24,6 +30,8 @@ nav {
     color: var(--green);
 }
 
+/* Guest navigation tag */
+
 .nav-tag {
     color: var(--muted);
     font-size: 10px;
@@ -32,10 +40,13 @@ nav {
     white-space: nowrap;
 }
 
+/* Navigation links */
+
 .nav-links {
     display: flex;
     align-items: center;
     gap: 20px;
+    flex-shrink: 0;
 }
 
 .nav-link {
@@ -47,9 +58,12 @@ nav {
     white-space: nowrap;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.active {
     color: var(--green);
 }
+
+/* Navigation action buttons */
 
 .nav-actions {
     display: flex;
@@ -96,6 +110,8 @@ nav {
     border-color: var(--green);
 }
 
+/* Logout */
+
 .nav-logout-form {
     margin: 0;
 }
@@ -130,25 +146,10 @@ nav {
     transform: translateY(-2px);
 }
 
-/* Mobile */
-@media (max-width: 760px) {
-    .nav-logout-button {
-        padding: 10px 13px;
-        font-size: 9px;
-    }
-}
+/* =========================
+   TABLET
+========================= */
 
-@media (max-width: 400px) {
-    .nav-logout-form {
-        flex: 1;
-    }
-
-    .nav-logout-button {
-        width: 100%;
-    }
-}
-
-/* Tablet */
 @media (max-width: 1150px) {
     nav {
         padding: 0 4%;
@@ -160,16 +161,28 @@ nav {
     }
 
     .nav-links {
-        gap: 13px;
+        gap: 11px;
+    }
+
+    .nav-link {
+        font-size: 10px;
     }
 
     .nav-button {
         padding: 11px 14px;
         font-size: 9px;
     }
+
+    .nav-logout-button {
+        padding: 11px 13px;
+        font-size: 9px;
+    }
 }
 
-/* Mobile */
+/* =========================
+   MOBILE
+========================= */
+
 @media (max-width: 760px) {
     nav {
         min-height: auto;
@@ -192,6 +205,11 @@ nav {
         overflow-x: auto;
         padding: 5px 0 8px;
         gap: 22px;
+        scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        display: none;
     }
 
     .nav-link {
@@ -202,7 +220,16 @@ nav {
         padding: 10px 13px;
         font-size: 9px;
     }
+
+    .nav-logout-button {
+        padding: 10px 13px;
+        font-size: 9px;
+    }
 }
+
+/* =========================
+   SMALL MOBILE
+========================= */
 
 @media (max-width: 400px) {
     nav {
@@ -215,5 +242,13 @@ nav {
 
     .nav-button {
         flex: 1;
+    }
+
+    .nav-logout-form {
+        flex: 1;
+    }
+
+    .nav-logout-button {
+        width: 100%;
     }
 }

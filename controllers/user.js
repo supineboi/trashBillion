@@ -62,7 +62,7 @@ exports.getProfile = (req, res) => {
         createdAt: formatDate(req.user.createdAt)
     };
 
-    res.render('user/profile', {user});
+    res.render('user', {user});
 }
 
 exports.getTrash = async (req, res) => {

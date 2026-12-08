@@ -4,7 +4,7 @@ block title
     title TRASHBILLION — The Garbage Exchange
 
 block stylesheet
-    link(rel="stylesheet" href="/css/user/profile.css")
+    link(rel="stylesheet" href="/css/user/index.css")
 
 block content
     -
@@ -36,7 +36,7 @@ block content
                         strong= user.createdAt
 
                 .profile-navigation
-                    a.profile-nav-item.active(href="/profile")
+                    a.profile-nav-item.active(href="/user")
                         span.nav-icon 👤
                         | Account Overview
                         span.nav-arrow →
@@ -87,7 +87,7 @@ block content
                         div
                             h2 Personal information
                             p Your account details and identity.
-                        a.edit-link(href="/profile/edit") Edit profile →
+                        a.edit-link(href="user/edit") Edit profile →
 
                     .account-information
                         .information-item

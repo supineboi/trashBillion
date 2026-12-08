@@ -24,7 +24,7 @@ const indexRouter = require('./routes/index');
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/user');
 const trashRoutes = require('./routes/trash');
-const portfolioRoutes = require('./routes/portfolio')
+const cartRoutes = require('./routes/cart')
 
 const { notFoundPage } = require('./controllers/error');
 const {
@@ -66,11 +66,11 @@ app.use(csrfSynchronisedProtection);
 app.use(setLocals);
 
 // ALL ROUTES
-app.use('/trash', trashRoutes);
+app.use('/', indexRouter);
 app.use('/auth', authRoutes);
 app.use('/user', userRoutes)
-app.use('/portfolio', portfolioRoutes)
-app.use('/', indexRouter);
+app.use('/trash', trashRoutes);
+app.use('/cart', cartRoutes)
 app.use(notFoundPage)
 
 app.use(async (err, req, res, next) => {

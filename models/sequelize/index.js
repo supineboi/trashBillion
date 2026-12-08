@@ -8,19 +8,32 @@ const path = require("path");
 const User = require("./user")(sequelize, DataTypes);
 const Category = require("./category")(sequelize, DataTypes);
 const Trash = require("./trash")(sequelize, DataTypes);
-const Portfolio = require("./portfolio")(sequelize, DataTypes);
+const Cart = require("./cart")(sequelize, DataTypes);
 const Order = require("./order")(sequelize, DataTypes);
 const OrderItem = require("./orderItem")(sequelize, DataTypes);
 const Unit = require('./unit')(sequelize, DataTypes);
 const CategoryUnit = require('./categoryUnit')(sequelize, DataTypes);
 
 // Reusable association helper
-const associate = (Parent, Child, foreignKey, parentAlias, childAlias) => {
-  Parent.hasMany(Child, {
-    foreignKey,
-    as: parentAlias,
-  });
-
+const associate = (
+  Parent, 
+  Child, 
+  foreignKey, 
+  parentAlias, 
+  childAlias,
+  isMany = false
+) => {
+  if(isMany){
+    Parent.hasMany(Child, {
+      foreignKey,
+      as: parentAlias,
+    });
+  } else {
+    Parent.hasOne(Child, {
+      foreignKey,
+      as: parentAlias,
+    });
+  }
   Child.belongsTo(Parent, {
     foreignKey,
     as: childAlias,
@@ -28,21 +41,21 @@ const associate = (Parent, Child, foreignKey, parentAlias, childAlias) => {
 };
 
 // Define associations
-associate(User, Trash, "sellerId", "createdTrash", "seller");
+associate(User, Trash, "sellerId", "createdTrash", "seller", true);
 
-associate(Category, Trash, "categoryId", "trashListings", "category");
+associate(Category, Trash, "categoryId", "trashListings", "category", true);
 
-associate(User, Portfolio, "userId", "portfolios", "user");
+associate(Trash, Cart, "trashId", "cart", "trash", true);
 
-associate(Trash, Portfolio, "trashId", "portfolioEntries", "trash");
+associate(User, Cart, "userId", "cart", "user", false);
 
-associate(Trash, Trash, "parent", "childTrash", "parentTrash");
+associate(Trash, Trash, "parent", "childTrash", "parentTrash", true);
 
-associate(User, Order, "userId", "orders", "buyer");
+associate(User, Order, "userId", "orders", "buyer", true);
 
-associate(Order, OrderItem, "orderId", "items", "order");
+associate(Order, OrderItem, "orderId", "items", "order", true);
 
-associate(Trash, OrderItem, "trashId", "orderItems", "trash");
+associate(Trash, OrderItem, "trashId", "orderItems", "trash", true);
 
 Category.belongsToMany(Unit, {
   through: CategoryUnit,
@@ -94,7 +107,7 @@ const seedCategories = async () => {
 function initializeModels(){
     console.log("Initialize Sequelize -->")
     sequelize.sync({
-        // force: true // drop the table and create them if exist
+        force: true // drop the table and create them if exist
         // alter: true // check table if exist add only missing things
     })
     .then( async res => {
@@ -111,7 +124,7 @@ module.exports = {
   User,
   Category,
   Trash,
-  Portfolio,
+  Cart,
   Order,
   OrderItem,
   Unit

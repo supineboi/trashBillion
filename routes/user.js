@@ -5,11 +5,11 @@ const auth = require('../middleware/auth');
 
 router.use(auth)
 
+router.get("/", getProfile )
+
 router.get("/orders", orderPage )
 
 router.get("/orders/:id", orderDetails )
-
-router.get("/profile", getProfile )
 
 router.get("/my-trash", getTrash )
 

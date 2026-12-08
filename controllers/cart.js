@@ -1,11 +1,11 @@
-const { Trash, Portfolio, Category, Order, OrderItem } = require("../models/sequelize");
-const { generateId } = require("../utils/helpers");
+const { Trash, Cart, Category, Order, OrderItem } = require("../models/sequelize");
+const { generateId, getGrowthPercentage, formatNumber } = require("../utils/helpers");
 const TRASH_IMAGE_DIR = process.env.TRASH_IMAGE_DIR;
 
-exports.getPortfolio = async (req, res) => {
+exports.getCart = async (req, res) => {
     const {id} = req.user;
 
-    const userPortfolios = await Portfolio.findAll({
+    const userCart = await Cart.findAll({
         where: {
             userId: id
         },
@@ -19,7 +19,7 @@ exports.getPortfolio = async (req, res) => {
         }
     });
 
-    const formattedPorts = userPortfolios.map(({trashId, quantity, trash}) => ({
+    const formattedPorts = userCart.map(({trashId, quantity, trash}) => ({
         id: trashId,
         title: trash.title,
         category: trash.category.name,
@@ -28,16 +28,21 @@ exports.getPortfolio = async (req, res) => {
         icon: trash.category.icon,
         imagePath: `${TRASH_IMAGE_DIR}/${trash.imagePath}`,
         price: Number(trash.valuation) * Number(quantity),
-        growth: 0
+        growth: formatNumber(
+            getGrowthPercentage(
+                trash.initial_valuation,
+                trash.valuation
+            )
+        )
     }))
 
-    res.render('portfolio', {investments: formattedPorts});
+    res.render('cart', {investments: formattedPorts});
 }
 
 exports.getCheckout =  async (req, res) => {
     const {id} = req.user;
 
-    const userPortfolios = await Portfolio.findAll({
+    const userCarts = await Cart.findAll({
         where: {
             userId: id
         },
@@ -51,7 +56,7 @@ exports.getCheckout =  async (req, res) => {
         }
     });
 
-    const formattedPorts = userPortfolios.map(({trashId, quantity, trash}) => ({
+    const formattedPorts = userCarts.map(({trashId, quantity, trash}) => ({
         id: trashId,
         title: trash.title,
         imagePath: `${TRASH_IMAGE_DIR}/${trash.imagePath}`,
@@ -63,7 +68,7 @@ exports.getCheckout =  async (req, res) => {
         price: Number(trash.valuation) * Number(quantity),
     }))
 
-    res.render('portfolio/checkout', {portfolio: formattedPorts});
+    res.render('car/checkout', {cart: formattedPorts});
 }
 
 exports.successPage = async (req, res) => {
@@ -94,20 +99,17 @@ exports.successPage = async (req, res) => {
             imagePath: `${TRASH_IMAGE_DIR}/${item.imagePath }`
         }))
     }
-    res.render('portfolio/success', {order});
+    res.render('car/success', {order});
 }
 
-exports.addToPortfolio = async (req, res) => {
+exports.addToCart = async (req, res) => {
     const {id} = req.user;
     const {
         listingId,
         quantity
     } = req.body
 
-    if(!listingId){
-        console.log("Selected List Id missing");
-    }
-    const [portfolio, created] = await Portfolio.findOrCreate({
+    const [cart, created] = await Cart.findOrCreate({
         where: {trashId: +listingId},
         defaults: {
             userId: id,
@@ -117,34 +119,30 @@ exports.addToPortfolio = async (req, res) => {
     })
 
     if(!created){
-        portfolio.quantity = Number(portfolio.quantity) + Number(quantity);
-        await portfolio.save();
+        cart.quantity = Number(cart.quantity) + Number(quantity);
+        await cart.save();
     }
-    req.session.success = {message: "Item added to portfolio!"};
+    req.session.success = {message: "Item added to cart!"};
     res.redirect('/trash')
 }
 
-exports.removePortfolio = async (req, res) => {
+exports.removeFromCart = async (req, res) => {
     const {id} = req.user;
     const {listingId} = req.body;
 
-    const isDestroyed = await Portfolio.destroy({
+    const isDestroyed = await Cart.destroy({
         where: {
             userId: id,
             trashId: listingId
         }
     })
-
-    if(!isDestroyed){
-        console.log("Error while deleting!")
-    }
-    res.redirect('/portfolio')
+    res.redirect('/cart')
 }
 
 exports.createOrder = async (req, res) => {
     const {id} = req.user;
 
-    const portfolio = await Portfolio.findAll({
+    const cart = await cart.findAll({
         where: {
             userId: id
         },
@@ -158,7 +156,7 @@ exports.createOrder = async (req, res) => {
         }
     })
 
-    const totalAmount = portfolio.reduce(
+    const totalAmount = cart.reduce(
         (sum, item) => sum + (Number(item.quantity) * Number(item.trash.valuation)), 
         0
     )
@@ -168,7 +166,7 @@ exports.createOrder = async (req, res) => {
         totalAmount: totalAmount
     })
 
-    await Promise.all(portfolio.map( async ({quantity, trash}) => {
+    await Promise.all(cart.map( async ({quantity, trash}) => {
         await OrderItem.create({
             orderId: order.id,
             trashId: trash.id,
@@ -183,10 +181,10 @@ exports.createOrder = async (req, res) => {
         })
     }))
 
-    await Portfolio.destroy({
+    await cart.destroy({
         where: {
             userId: id
         }
     })
-    res.redirect(`/portfolio/success?id=${order.id}`)
+    res.redirect(`/car/success?id=${order.id}`)
 }
